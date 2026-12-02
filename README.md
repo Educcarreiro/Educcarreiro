@@ -2,7 +2,6 @@
 
 ### Hello ! My name is Eduarda Carreiro 👋🏻 
 
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/eduardaccarreiro/)
 [![Linkedin](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduarda-carreiro-pinheiro//)
 
 ## Technologies I use at work
