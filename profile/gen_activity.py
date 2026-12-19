@@ -22,7 +22,31 @@ from theme import (
 OUT = Path(__file__).parent
 USER = os.environ.get("GH_USER", "Educcarreiro")
 W = 960
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+# Textos por idioma: "en" vai para profile/, "pt" para profile/pt/.
+LANGS = {
+    "en": dict(
+        months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), days=("Mon", "Wed", "Fri"),
+        total="contributions in the last year", active="active days", streak="longest streak",
+        day="day", days_="days", busiest="busiest day", title3d="CONTRIBUTIONS · 3D",
+        height="height ", per_day="= contributions per day", less="less", more="more",
+        t_stats="GitHub activity in the last year",
+        d_stats="{total} contributions, {active} active days, longest streak {streak} days.",
+        t_3d="Contributions in the last year, in 3D",
+        d_3d="Isometric view: each bar is one day; its height is the number of contributions.",
+        sep=",",
+    ),
+    "pt": dict(
+        months="jan fev mar abr mai jun jul ago set out nov dez".split(), days=("seg", "qua", "sex"),
+        total="contribuições no último ano", active="dias ativos", streak="maior sequência",
+        day="dia", days_="dias", busiest="dia mais ativo", title3d="CONTRIBUIÇÕES · 3D",
+        height="altura ", per_day="= contribuições do dia", less="menos", more="mais",
+        t_stats="Atividade no GitHub no último ano",
+        d_stats="{total} contribuições, {active} dias ativos, maior sequência de {streak} dias.",
+        t_3d="Contribuições no último ano, em 3D",
+        d_3d="Visão isométrica: cada barra é um dia; a altura é o número de contribuições.",
+        sep=".",
+    ),
+}
 
 
 # ------------------------------ dados ------------------------------
@@ -111,19 +135,24 @@ def grid(days):
     return weeks
 
 
-def fmt_day(d):
+def fmt_day(d, L):
     x = dt.date.fromisoformat(d)
-    return f"{MONTHS[x.month - 1]} {x.day}"
+    m = L["months"][x.month - 1]
+    return f"{m} {x.day}" if L is LANGS["en"] else f"{x.day} {m}"
+
+
+def fmt_int(n, L):
+    return f"{n:,}".replace(",", L["sep"])
 
 
 # ------------------------------ cartões ------------------------------
-def stats_card(s):
+def stats_card(s, L):
     pad, h = 36, 132
     tiles = [
-        (f"{s['total']:,}", "contributions in the last year", PURPLE),
-        (str(s["active"]), "active days", PINK),
-        (f"{s['streak']} {'day' if s['streak'] == 1 else 'days'}", "longest streak", CYAN),
-        (str(s["best"][1]), f"busiest day · {fmt_day(s['best'][0])}" if s["best"][0] else "busiest day", LINK),
+        (fmt_int(s["total"], L), L["total"], PURPLE),
+        (str(s["active"]), L["active"], PINK),
+        (f"{s['streak']} {L['day'] if s['streak'] == 1 else L['days_']}", L["streak"], CYAN),
+        (str(s["best"][1]), f"{L['busiest']} · {fmt_day(s['best'][0], L)}" if s["best"][0] else L["busiest"], LINK),
     ]
     parts = [cell_label(pad, 40, 5)]
     tw = (W - 2 * pad) / len(tiles)
@@ -132,8 +161,7 @@ def stats_card(s):
         parts.append(f'<rect x="{x:.1f}" y="58" width="22" height="3" rx="1.5" fill="{color}"/>')
         parts.append(text(x, 96, num, 30, TEXT, SANS, 800))
         parts.append(text(x, 117, label, 13, MUTED, SANS))
-    return svg(W, h, card(W, h, 16, PURPLE) + "".join(parts), "GitHub activity in the last year",
-               f"{s['total']} contributions, {s['active']} active days, longest streak {s['streak']} days.")
+    return svg(W, h, card(W, h, 16, PURPLE) + "".join(parts), L["t_stats"], L["d_stats"].format(**s))
 
 
 def shade(hex_color, f):
@@ -145,7 +173,7 @@ def shade(hex_color, f):
     return f"#{r:02x}{g:02x}{b:02x}"
 
 
-def heatmap_3d(days, weeks, lv, s):
+def heatmap_3d(days, weeks, lv, s, L):
     n = len(weeks)
     ux, uy = 14.2, 3.9   # eixo das semanas
     vx, vy = -8.4, 7.6   # eixo dos dias
@@ -210,8 +238,8 @@ def heatmap_3d(days, weeks, lv, s):
             seen = first[0].month
             if wi < n - 2:
                 x, y = P(wi + 0.4, 8.2)
-                labels.append(text(x, y + 10, MONTHS[seen - 1], 12, MUTED, MONO))
-    for di, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+                labels.append(text(x, y + 10, L["months"][seen - 1], 12, MUTED, MONO))
+    for di, lab in zip((1, 3, 5), L["days"]):
         x, y = P(-1.0, di + 0.5)
         labels.append(text(x - 4, y + 4, lab, 11, DIM, MONO, 400, "end"))
 
@@ -222,22 +250,21 @@ def heatmap_3d(days, weeks, lv, s):
     scene_bottom = P(n, 8.2)[1] + 24 + shift
     h = int(scene_bottom * scale) + 8
     legend = [
-        text(36, 44, "CONTRIBUTIONS · 3D", 12.5, PURPLE, MONO, 700, extra='letter-spacing="2"'),
-        spans(W - 36, 44, [("height ", MUTED), ("= contributions per day", DIM)], 12.5, MONO, 400, 'text-anchor="end"'),
+        text(36, 44, L["title3d"], 12.5, PURPLE, MONO, 700, extra='letter-spacing="2"'),
+        spans(W - 36, 44, [(L["height"], MUTED), (L["per_day"], DIM)], 12.5, MONO, 400, 'text-anchor="end"'),
     ]
     lx = W - 36 - 5 * 16 - 44
-    legend.append(text(lx - 8, 76, "less", 11.5, MUTED, MONO, 400, "end"))
+    legend.append(text(lx - 8, 76, L["less"], 11.5, MUTED, MONO, 400, "end"))
     for i, col in enumerate(HEAT):
         hh = 4 + i * 4
         legend.append(f'<rect x="{lx + i * 16}" y="{76 - hh}" width="11" height="{hh}" rx="2" fill="{col}"/>')
-    legend.append(text(lx + 5 * 16 + 4, 76, "more", 11.5, MUTED, MONO))
+    legend.append(text(lx + 5 * 16 + 4, 76, L["more"], 11.5, MUTED, MONO))
     body = (
         card(W, h, 16, LILAC)
         + "".join(legend)
         + f'<g transform="scale({scale:.3f}) translate(0 {shift:.1f})">{plate}{"".join(floor)}{"".join(bars)}{"".join(labels)}</g>'
     )
-    return svg(W, h, body, "Contributions in the last year, in 3D",
-               "Isometric view: each bar is one day; its height is the number of contributions.")
+    return svg(W, h, body, L["t_3d"], L["d_3d"])
 
 
 def main():
@@ -247,8 +274,11 @@ def main():
     s = summarize(days)
     weeks = grid(days)
     lv = levels(days)
-    (OUT / "activity-stats.svg").write_text(stats_card(s), encoding="utf-8")
-    (OUT / "heatmap-3d.svg").write_text(heatmap_3d(days, weeks, lv, s), encoding="utf-8")
+    for lang, L in LANGS.items():
+        out = OUT if lang == "en" else OUT / lang
+        out.mkdir(exist_ok=True)
+        (out / "activity-stats.svg").write_text(stats_card(s, L), encoding="utf-8")
+        (out / "heatmap-3d.svg").write_text(heatmap_3d(days, weeks, lv, s, L), encoding="utf-8")
     print(f"{s['total']} contribuições, {s['active']} dias ativos, {len(weeks)} semanas")
 
 

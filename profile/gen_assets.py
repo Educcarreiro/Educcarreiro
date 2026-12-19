@@ -1,7 +1,7 @@
-"""Gera os cartões fixos do perfil (cabeçalho, seções, projetos...).
+"""Gera os cartões fixos do perfil (cabeçalho, seções...) em inglês e português.
 
 Rode localmente depois de mudar algum texto:  python profile/gen_assets.py
-Todo o conteúdo fica nas constantes logo abaixo.
+Todo o conteúdo fica no dicionário LANGS logo abaixo.
 """
 from pathlib import Path
 
@@ -14,89 +14,207 @@ OUT = Path(__file__).parent
 W = 960  # largura padrão dos cartões
 
 # ============================== CONTEÚDO ==============================
+# Um bloco por idioma. "en" vai para profile/, "pt" para profile/pt/.
 NAME = "Eduarda Carreiro"
-ROLE_LINE = "DATA SCIENTIST · AI ENGINEER · RAG & NLP"
-LOCATION = "~/educcarreiro · Salvador, BA · Brazil"
 PORTFOLIO = "eduardacdev.cloud"
-TYPING = [
-    "retrieval pipelines that cite their sources",
-    "fine-tuning LLMs for legal Portuguese",
-    "WhatsApp AI agents running in production",
-    "measuring when GraphRAG actually helps",
-]
-TAGS = "PYTHON · LLMS · RAG · NLP · AI AGENTS · AWS"
 
-ABOUT = (
-    "I'm a Data Scientist at SENAI CIMATEC, building Retrieval-Augmented Generation (RAG) and NLP systems. "
-    "I fine-tune and evaluate LLMs, design retrieval pipelines that hold up under real questions, and ship "
-    "AI agents and web products with Zontek Solutions. A background in Law gives me domain depth in legal AI, "
-    "and my M.Sc. research in Computer Science asks when knowledge graphs actually help an LLM."
-)
-KPIS = [
-    ("3+", "years in applied AI & NLP", PURPLE),
-    ("6", "products in production", PINK),
-    ("2", "published papers", CYAN),
-    ("5", "AWS credentials, incl. ML Specialty", LILAC),
-]
-
-EXPERIENCE = [
-    {
-        "role": "Data Scientist", "org": "SENAI CIMATEC", "period": "Jul 2024 — present",
-        "where": "Salvador, BA · hybrid", "current": True,
-        "bullets": [
-            "Retrieval-Augmented Generation (RAG) and Natural Language Processing for applied AI projects.",
-            "Retrieval evaluation across lexical, vector, hybrid and graph-based pipelines.",
+LANGS = {
+    "en": dict(
+        ROLE_LINE="DATA SCIENTIST · AI ENGINEER · RAG & NLP",
+        LOCATION="~/educcarreiro · Salvador, BA · Brazil",
+        TYPING=[
+            "retrieval pipelines that cite their sources",
+            "fine-tuning LLMs for legal Portuguese",
+            "WhatsApp AI agents running in production",
+            "measuring when GraphRAG actually helps",
         ],
-    },
-    {
-        "role": "AI & Front-end Developer", "org": "Zontek Solutions", "period": "",
-        "where": "zonteksolutions.com.br", "current": True,
-        "bullets": [
-            "WhatsApp AI agents that serve customers, quote and sell trips 24/7 (Autur).",
-            "AI for scouting, performance and risk management in football (Soccer Mind).",
-            "E-commerce, back-office systems and institutional websites in React / Next.js.",
+        TAGS="PYTHON · LLMS · RAG · NLP · AI AGENTS · AWS",
+        CODE=dict(role="Data Scientist", focus=["RAG", "NLP", "agents"],
+                  research="When does GraphRAG help?", award="1st · Por TI Bahia 2026"),
+        ABOUT=(
+            "I'm a Data Scientist at SENAI CIMATEC, building Retrieval-Augmented Generation (RAG) and NLP systems. "
+            "I fine-tune and evaluate LLMs, design retrieval pipelines that hold up under real questions, and ship "
+            "AI agents and web products with Zontek Solutions. A background in Law gives me domain depth in legal AI, "
+            "and my M.Sc. research in Computer Science asks when knowledge graphs actually help an LLM."
+        ),
+        KPIS=[
+            ("3+", "years in applied AI & NLP", PURPLE),
+            ("6", "products in production", PINK),
+            ("2", "published papers", CYAN),
+            ("5", "AWS credentials, incl. ML Specialty", LILAC),
         ],
-    },
-    {
-        "role": "Research Fellow", "org": "SENAI CIMATEC", "period": "Jun 2023 — Apr 2024",
-        "where": "AI Competence Center", "current": False,
-        "bullets": [
-            "Fine-tuned LLaMA 13B to classify cases and draft legal documents for the Bahia State "
-            "Attorney General's Office (PGE-BA): the project later won 1st place at Prêmio Por TI Bahia 2026.",
+        EXPERIENCE=[
+            {
+                "role": "Data Scientist", "org": "SENAI CIMATEC", "period": "Jul 2024 — present",
+                "where": "Salvador, BA · hybrid", "current": True,
+                "bullets": [
+                    "Retrieval-Augmented Generation (RAG) and Natural Language Processing for applied AI projects.",
+                    "Retrieval evaluation across lexical, vector, hybrid and graph-based pipelines.",
+                ],
+            },
+            {
+                "role": "AI & Front-end Developer", "org": "Zontek Solutions", "period": "",
+                "where": "zonteksolutions.com.br", "current": True,
+                "bullets": [
+                    "WhatsApp AI agents that serve customers, quote and sell trips 24/7 (Autur).",
+                    "AI for scouting, performance and risk management in football (Soccer Mind).",
+                    "E-commerce, back-office systems and institutional websites in React / Next.js.",
+                ],
+            },
+            {
+                "role": "Research Fellow", "org": "SENAI CIMATEC", "period": "Jun 2023 — Apr 2024",
+                "where": "AI Competence Center", "current": False,
+                "bullets": [
+                    "Fine-tuned LLaMA 13B to classify cases and draft legal documents for the Bahia State "
+                    "Attorney General's Office (PGE-BA): the project later won 1st place at Prêmio Por TI Bahia 2026.",
+                ],
+            },
         ],
-    },
-]
+        AWARDS=[
+            ("trophy", GOLD, "1ST PLACE · 2026", "Prêmio Por TI Bahia",
+             "ASSESPRO-BA · Technology & Innovation. Chat PGE: LLM fine-tuned on PGE-BA legal data."),
+            ("medal", SILVER, "HONORABLE MENTION · 2026", "III CITE: Int'l Congress on Emerging Technologies",
+             "Paper “When does GraphRAG help?”, comparing RAG strategies on 500 drug leaflets."),
+            ("aws", ORANGE, "CERTIFICATION · 2026", "AWS Certified Machine Learning – Specialty",
+             "Model training, evaluation and deployment on AWS."),
+        ],
+        ALSO=["AWS Data Engineering", "AWS Cloud Foundations", "AWS Generative AI Foundations",
+              "AWS Prompt Engineering", "NLP (Udemy)", "React (Udemy)"],
+        STACK=[
+            ("AI & LLMs", PURPLE, ["LLM fine-tuning", "LLaMA", "RAG", "GraphRAG", "Embeddings", "Rerankers", "BM25",
+                                   "AI agents", "Prompt engineering", "Amazon Bedrock"]),
+            ("NLP & ML", PINK, ["Python", "scikit-learn", "Keras", "Pandas", "Jupyter", "BERT", "GPT-2",
+                                "Model evaluation", "Knowledge graphs"]),
+            ("Data & cloud", CYAN, ["AWS", "Data pipelines", "PostgreSQL", "Docker", "Linux"]),
+            ("Product & web", LILAC, ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Angular",
+                                      "Tailwind", "REST APIs"]),
+            ("Tools", LINK, ["Git", "GitHub", "GitLab", "VS Code", "Figma", "Vercel"]),
+        ],
+        SECTIONS=[
+            ("about", "about", "ABOUT"),
+            ("experience", "experience", "EXPERIENCE"),
+            ("recognition", "recognition", "AWARDS & CREDENTIALS"),
+            ("stack", "stack", "TECH STACK"),
+            ("activity", "activity", "GITHUB ACTIVITY"),
+            ("contact", "contact", "CONTACT"),
+        ],
+        UI=dict(
+            portfolio="portfolio ", current="CURRENT", also="ALSO",
+            thanks="Thanks for stopping by. Let's build AI that answers with sources.",
+            t_header="Eduarda Carreiro: Data Scientist and AI Engineer (RAG, NLP, LLMs)",
+            d_header="Animated header with a Jupyter-style notebook cell describing Eduarda.",
+            t_about="About Eduarda", t_exp="Experience",
+            d_exp="Data Scientist at SENAI CIMATEC (2024–present); AI & Front-end Developer at Zontek Solutions; "
+                  "Research Fellow at SENAI CIMATEC (2023–2024).",
+            t_rec="Awards and credentials",
+            d_rec="1st place at Prêmio Por TI Bahia 2026; honorable mention at III CITE 2026; "
+                  "AWS Certified Machine Learning – Specialty.",
+            t_stack="Tech stack", t_footer="Thanks for stopping by",
+        ),
+    ),
+    "pt": dict(
+        ROLE_LINE="CIENTISTA DE DADOS · ENG. DE IA · RAG & PLN",
+        LOCATION="~/educcarreiro · Salvador, BA · Brasil",
+        TYPING=[
+            "pipelines de busca que citam as fontes",
+            "fine-tuning de LLMs no português jurídico",
+            "agentes de IA no WhatsApp em produção",
+            "medindo quando o GraphRAG realmente ajuda",
+        ],
+        TAGS="PYTHON · LLMS · RAG · PLN · AGENTES DE IA · AWS",
+        CODE=dict(role="Cientista de Dados", focus=["RAG", "PLN", "agentes"],
+                  research="Quando o GraphRAG ajuda?", award="1º · Por TI Bahia 2026"),
+        ABOUT=(
+            "Sou Cientista de Dados no SENAI CIMATEC e construo sistemas de Geração Aumentada por Recuperação (RAG) "
+            "e Processamento de Linguagem Natural. Faço fine-tuning e avaliação de LLMs, desenho pipelines de busca "
+            "que aguentam perguntas reais e coloco agentes de IA e produtos web no ar com a Zontek Solutions. "
+            "A formação em Direito me dá profundidade em IA jurídica, e meu mestrado em Ciência da Computação "
+            "investiga quando grafos de conhecimento realmente ajudam um LLM."
+        ),
+        KPIS=[
+            ("3+", "anos em IA aplicada e PLN", PURPLE),
+            ("6", "produtos em produção", PINK),
+            ("2", "artigos publicados", CYAN),
+            ("5", "credenciais AWS, incl. ML Specialty", LILAC),
+        ],
+        EXPERIENCE=[
+            {
+                "role": "Cientista de Dados", "org": "SENAI CIMATEC", "period": "jul. 2024 — atual",
+                "where": "Salvador, BA · híbrido", "current": True,
+                "bullets": [
+                    "Geração Aumentada por Recuperação (RAG) e Processamento de Linguagem Natural em projetos de IA aplicada.",
+                    "Avaliação de recuperação com buscas lexical, vetorial, híbrida e baseada em grafo.",
+                ],
+            },
+            {
+                "role": "Desenvolvedora de IA & Front-end", "org": "Zontek Solutions", "period": "",
+                "where": "zonteksolutions.com.br", "current": True,
+                "bullets": [
+                    "Agentes de IA no WhatsApp que atendem, cotam e vendem viagens 24h (Autur).",
+                    "IA para scouting, performance e gestão de risco no futebol (Soccer Mind).",
+                    "E-commerce, sistemas internos e sites institucionais em React / Next.js.",
+                ],
+            },
+            {
+                "role": "Bolsista de pesquisa", "org": "SENAI CIMATEC", "period": "jun. 2023 — abr. 2024",
+                "where": "Centro de Competência em IA", "current": False,
+                "bullets": [
+                    "Fine-tuning do LLaMA 13B para classificar processos e gerar minutas para a Procuradoria Geral "
+                    "do Estado da Bahia (PGE-BA): o projeto depois venceu o Prêmio Por TI Bahia 2026.",
+                ],
+            },
+        ],
+        AWARDS=[
+            ("trophy", GOLD, "1º LUGAR · 2026", "Prêmio Por TI Bahia",
+             "ASSESPRO-BA · Tecnologia e Inovação. Chat PGE: LLM com fine-tuning em dados jurídicos da PGE-BA."),
+            ("medal", SILVER, "MENÇÃO HONROSA · 2026", "III CITE: Congresso Internacional de Tecnologias Emergentes",
+             "Artigo “Quando o GraphRAG ajuda?”, comparando estratégias de RAG em 500 bulas."),
+            ("aws", ORANGE, "CERTIFICAÇÃO · 2026", "AWS Certified Machine Learning – Specialty",
+             "Treino, avaliação e implantação de modelos na AWS."),
+        ],
+        ALSO=["AWS Data Engineering", "AWS Cloud Foundations", "AWS Generative AI Foundations",
+              "AWS Prompt Engineering", "PLN (Udemy)", "React (Udemy)"],
+        STACK=[
+            ("IA & LLMs", PURPLE, ["Fine-tuning de LLMs", "LLaMA", "RAG", "GraphRAG", "Embeddings", "Rerankers",
+                                   "BM25", "Agentes de IA", "Engenharia de prompt", "Amazon Bedrock"]),
+            ("PLN & ML", PINK, ["Python", "scikit-learn", "Keras", "Pandas", "Jupyter", "BERT", "GPT-2",
+                                "Avaliação de modelos", "Grafos de conhecimento"]),
+            ("Dados & nuvem", CYAN, ["AWS", "Pipelines de dados", "PostgreSQL", "Docker", "Linux"]),
+            ("Produto & web", LILAC, ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Angular",
+                                      "Tailwind", "APIs REST"]),
+            ("Ferramentas", LINK, ["Git", "GitHub", "GitLab", "VS Code", "Figma", "Vercel"]),
+        ],
+        SECTIONS=[
+            ("about", "sobre", "SOBRE"),
+            ("experience", "experiencia", "EXPERIÊNCIA"),
+            ("recognition", "reconhecimento", "PRÊMIOS & CERTIFICAÇÕES"),
+            ("stack", "stack", "TECNOLOGIAS"),
+            ("activity", "atividade", "ATIVIDADE NO GITHUB"),
+            ("contact", "contato", "CONTATO"),
+        ],
+        UI=dict(
+            portfolio="portfólio ", current="ATUAL", also="TAMBÉM",
+            thanks="Obrigada pela visita. Bora construir IA que responde citando as fontes.",
+            t_header="Eduarda Carreiro: Cientista de Dados e Engenheira de IA (RAG, PLN, LLMs)",
+            d_header="Cabeçalho animado com uma célula de notebook descrevendo a Eduarda.",
+            t_about="Sobre a Eduarda", t_exp="Experiência",
+            d_exp="Cientista de Dados no SENAI CIMATEC (2024–atual); Desenvolvedora de IA & Front-end na Zontek "
+                  "Solutions; Bolsista de pesquisa no SENAI CIMATEC (2023–2024).",
+            t_rec="Prêmios e certificações",
+            d_rec="1º lugar no Prêmio Por TI Bahia 2026; menção honrosa no III CITE 2026; "
+                  "AWS Certified Machine Learning – Specialty.",
+            t_stack="Tecnologias", t_footer="Obrigada pela visita",
+        ),
+    ),
+}
 
-AWARDS = [
-    ("trophy", GOLD, "1ST PLACE · 2026", "Prêmio Por TI Bahia",
-     "ASSESPRO-BA · Technology & Innovation. Chat PGE: LLM fine-tuned on PGE-BA legal data."),
-    ("medal", SILVER, "HONORABLE MENTION · 2026", "III CITE: Int'l Congress on Emerging Technologies",
-     "Paper “When does GraphRAG help?”, comparing RAG strategies on 500 drug leaflets."),
-    ("aws", ORANGE, "CERTIFICATION · 2026", "AWS Certified Machine Learning – Specialty",
-     "Model training, evaluation and deployment on AWS."),
-]
-ALSO = ["AWS Data Engineering", "AWS Cloud Foundations", "AWS Generative AI Foundations",
-        "AWS Prompt Engineering", "NLP (Udemy)", "React (Udemy)"]
 
-STACK = [
-    ("AI & LLMs", PURPLE, ["LLM fine-tuning", "LLaMA", "RAG", "GraphRAG", "Embeddings", "Rerankers", "BM25",
-                        "AI agents", "Prompt engineering", "Amazon Bedrock"]),
-    ("NLP & ML", PINK, ["Python", "scikit-learn", "Keras", "Pandas", "Jupyter", "BERT", "GPT-2",
-                        "Model evaluation", "Knowledge graphs"]),
-    ("Data & cloud", CYAN, ["AWS", "Data pipelines", "PostgreSQL", "Docker", "Linux"]),
-    ("Product & web", LILAC, ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "Angular",
-                              "Tailwind", "REST APIs"]),
-    ("Tools", LINK, ["Git", "GitHub", "GitLab", "VS Code", "Figma", "Vercel"]),
-]
+def use(lang):
+    """Ativa o conteúdo de um idioma (as funções abaixo leem estas variáveis globais)."""
+    globals().update(LANGS[lang])
 
-SECTIONS = [
-    ("about", "about", "ABOUT"),
-    ("experience", "experience", "EXPERIENCE"),
-    ("recognition", "recognition", "AWARDS & CREDENTIALS"),
-    ("stack", "stack", "TECH STACK"),
-    ("activity", "activity", "GITHUB ACTIVITY"),
-    ("contact", "contact", "CONTACT"),
-]
+
+use("en")
 
 
 # ============================== CABEÇALHO ==============================
@@ -140,12 +258,13 @@ def header():
         [("from ", PURPLE), ("people ", TEXT), ("import ", PURPLE), ("Eduarda", PINK)],
         [],
         [("duda ", TEXT), ("= ", DIM), ("Eduarda", PINK), ("(", DIM)],
-        [("    role", LILAC), ("=", DIM), ('"Data Scientist"', CYAN), (",", DIM)],
+        [("    role", LILAC), ("=", DIM), (f'"{CODE["role"]}"', CYAN), (",", DIM)],
         [("    at", LILAC), ("=", DIM), ("[", DIM), ('"SENAI CIMATEC"', CYAN), (", ", DIM), ('"Zontek"', CYAN), ("],", DIM)],
-        [("    focus", LILAC), ("=", DIM), ("[", DIM), ('"RAG"', CYAN), (", ", DIM), ('"NLP"', CYAN), (", ", DIM),
-         ('"agents"', CYAN), ("],", DIM)],
-        [("    research", LILAC), ("=", DIM), ('"When does GraphRAG help?"', CYAN), (",", DIM)],
-        [("    award", LILAC), ("=", DIM), ('"1st · Por TI Bahia 2026"', CYAN), (",", DIM)],
+        [("    focus", LILAC), ("=", DIM), ("[", DIM)]
+        + [p for k, f in enumerate(CODE["focus"]) for p in ([(", ", DIM)] if k else []) + [(f'"{f}"', CYAN)]]
+        + [("],", DIM)],
+        [("    research", LILAC), ("=", DIM), (f'"{CODE["research"]}"', CYAN), (",", DIM)],
+        [("    award", LILAC), ("=", DIM), (f'"{CODE["award"]}"', CYAN), (",", DIM)],
         [(")", DIM)],
     ]
     cx0, cy0, step = nx + 94, ny + 74, 22
@@ -214,10 +333,9 @@ def header():
 {text(98, 326, TAGS, 12.5, DIM, MONO, 600, extra='letter-spacing="2.2"')}
 
 {notebook}
-{spans(712 + 440 - 8, 372, [("portfolio ", DIM), ("↗ " + PORTFOLIO, LINK)], 13, MONO, 600, 'text-anchor="end"')}
+{spans(712 + 440 - 8, 372, [(UI["portfolio"], DIM), ("↗ " + PORTFOLIO, LINK)], 13, MONO, 600, 'text-anchor="end"')}
 """
-    return svg(w, h, body, "Eduarda Carreiro: Data Scientist and AI Engineer (RAG, NLP, LLMs)",
-               "Animated header with a Jupyter-style notebook cell describing Eduarda.")
+    return svg(w, h, body, UI["t_header"], UI["d_header"])
 
 
 # ============================== TÍTULOS DE SEÇÃO ==============================
@@ -258,7 +376,7 @@ def about():
         for j, ln in enumerate(wrap(label, tw - 36, 13)[:2]):
             parts.append(text(x + 18, y + 80 + j * 16, ln, 13, MUTED, SANS))
     h = y + th + 30
-    return svg(W, h, card(W, h, 16, PURPLE) + "".join(parts), "About Eduarda", ABOUT)
+    return svg(W, h, card(W, h, 16, PURPLE) + "".join(parts), UI["t_about"], ABOUT)
 
 
 # ============================== EXPERIÊNCIA ==============================
@@ -275,7 +393,7 @@ def experience():
         parts.append(text(x_txt + rw + 12, y, e["org"], 17, PURPLE, SANS, 600))
         if e["current"]:
             ow = measure(e["org"], 17, bold=True)
-            b, _ = chip(x_txt + rw + 12 + ow + 14, y - 16, "CURRENT", CYAN, 10.5, 21)
+            b, _ = chip(x_txt + rw + 12 + ow + 14, y - 16, UI["current"], CYAN, 10.5, 21)
             parts.append(b)
         if e["period"]:
             parts.append(text(W - pad, y - 1, e["period"], 13, SOFT, MONO, 600, "end"))
@@ -296,9 +414,7 @@ def experience():
         f'<circle cx="{pad + 12}" cy="{d}" r="2.5" fill="{PURPLE if i == 0 else (EDGE if i == 1 else DIM)}"/>'
         for i, d in enumerate(dots)
     )
-    return svg(W, h, card(W, h) + line + marks + "".join(parts), "Experience",
-               "Data Scientist at SENAI CIMATEC (2024–present); AI & Front-end Developer at Zontek Solutions; "
-               "Research Fellow at SENAI CIMATEC (2023–2024).")
+    return svg(W, h, card(W, h) + line + marks + "".join(parts), UI["t_exp"], UI["d_exp"])
 
 
 # ============================== RECONHECIMENTO ==============================
@@ -356,13 +472,11 @@ def recognition():
             + icon(kind, x + 46, ty + 44, color) + t
         )
     y = ty + tile_h + 34
-    parts.append(text(pad, y + 1, "ALSO", 11.5, DIM, MONO, 700, extra='letter-spacing="2"'))
-    c, y_end = chips(pad + 58, y - 16, ALSO, SOFT, 8, 11.5, W - pad)
+    parts.append(text(pad, y + 1, UI["also"], 11.5, DIM, MONO, 700, extra='letter-spacing="2"'))
+    c, y_end = chips(pad + measure(UI["also"], 11.5, mono=True) + 2 * len(UI["also"]) + 14, y - 16, ALSO, SOFT, 8, 11.5, W - pad)
     parts.append(c)
     h = y_end + 8
-    return svg(W, h, card(W, h, 16, PINK) + "".join(parts), "Awards and credentials",
-               "1st place at Prêmio Por TI Bahia 2026; honorable mention at III CITE 2026; "
-               "AWS Certified Machine Learning – Specialty.")
+    return svg(W, h, card(W, h, 16, PINK) + "".join(parts), UI["t_rec"], UI["d_rec"])
 
 
 # ============================== STACK ==============================
@@ -377,7 +491,7 @@ def stack():
         parts.append(c)
         y = y_end + 10
     h = y + 14
-    return svg(W, h, card(W, h) + "".join(parts), "Tech stack",
+    return svg(W, h, card(W, h) + "".join(parts), UI["t_stack"],
                "; ".join(f"{lab}: {', '.join(items)}" for lab, _, items in STACK))
 
 
@@ -398,21 +512,25 @@ def footer():
         + f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{BORDER}"/>'
         + f'<polyline points="{" ".join(pts)}" fill="none" stroke="url(#wv)" stroke-width="2.2" stroke-dasharray="1200" stroke-dashoffset="1200">'
         f'<animate attributeName="stroke-dashoffset" from="1200" to="0" dur="2.2s" fill="freeze"/></polyline>'
-        + text(w / 2, 104, "Thanks for stopping by. Let's build AI that answers with sources.", 17, SOFT, SANS, 500, "middle")
+        + text(w / 2, 104, UI["thanks"], 17, SOFT, SANS, 500, "middle")
         + spans(w / 2 - measure("duda.save()  ✓ kernel idle", 12.5, mono=True) / 2, 128,
                 [("duda", TEXT), (".save()  ", DIM), ("✓", CYAN), (" kernel idle", DIM)], 12.5, MONO)
     )
-    return svg(w, h, body, "Thanks for stopping by")
+    return svg(w, h, body, UI["t_footer"])
 
 
 def main():
-    files = {"header": header(), "about": about(), "experience": experience(), "recognition": recognition(),
-             "stack": stack(), "footer": footer()}
-    for i, (slug, method, label) in enumerate(SECTIONS, 1):
-        files[f"title-{slug}"] = section_title(i, method, label)
-    for name, content in files.items():
-        (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
-    print(f"{len(files)} SVGs gerados em {OUT}")
+    for lang in LANGS:
+        use(lang)
+        out = OUT if lang == "en" else OUT / lang
+        out.mkdir(exist_ok=True)
+        files = {"header": header(), "about": about(), "experience": experience(), "recognition": recognition(),
+                 "stack": stack(), "footer": footer()}
+        for i, (slug, method, label) in enumerate(SECTIONS, 1):
+            files[f"title-{slug}"] = section_title(i, method, label)
+        for name, content in files.items():
+            (out / f"{name}.svg").write_text(content, encoding="utf-8")
+        print(f"[{lang}] {len(files)} SVGs em {out}")
 
 
 if __name__ == "__main__":

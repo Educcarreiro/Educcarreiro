@@ -1,5 +1,10 @@
 <div align="center">
 
+<a href="https://github.com/Educcarreiro"><img src="https://img.shields.io/badge/ENGLISH-b14dff?style=flat-square" alt="English (current)" /></a>
+<a href="https://github.com/Educcarreiro/Educcarreiro/blob/main/README.pt-BR.md"><img src="https://img.shields.io/badge/PORTUGU%C3%8AS-0a1432?style=flat-square" alt="Ler em português" /></a>
+
+<br/><br/>
+
 <a href="https://www.eduardacdev.cloud/"><img src="profile/header.svg" width="100%" alt="Eduarda Carreiro, Data Scientist and AI Engineer working on RAG, NLP and LLMs. Portfolio: eduardacdev.cloud" /></a>
 
 <br/>
