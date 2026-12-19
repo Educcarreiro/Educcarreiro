@@ -1,0 +1,37 @@
+name: Atualizar atividade do perfil
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # todo dia, ~03h de Salvador
+  push:
+    branches: [main]
+    paths: ["profile/gen_activity.py", "profile/theme.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  activity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar cartões de atividade
+        env:
+          # METRICS_TOKEN (opcional) = token pessoal com read:user; sem ele usa o token padrão.
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python profile/gen_activity.py
+
+      - name: Salvar no repositório
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/activity-stats.svg profile/heatmap.svg profile/heatmap-3d.svg
+          git diff --cached --quiet || git commit -m "Atualiza atividade do perfil"
+          git push

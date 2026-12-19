@@ -1,42 +1,91 @@
+<div align="center">
 
+<a href="https://www.eduardacdev.cloud/"><img src="profile/header.svg" width="100%" alt="Eduarda Carreiro, Data Scientist and AI Engineer working on RAG, NLP and LLMs. Portfolio: eduardacdev.cloud" /></a>
 
-### Hello ! My name is Eduarda Carreiro 👋🏻 
+<br/>
 
-[![Linkedin](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/eduarda-carreiro-pinheiro//)
+<a href="https://www.eduardacdev.cloud/"><img src="https://img.shields.io/badge/PORTFOLIO-eduardacdev.cloud-b14dff?style=for-the-badge&labelColor=0a1432&logo=googlechrome&logoColor=b14dff" alt="Portfolio: eduardacdev.cloud" /></a>
+<a href="https://www.linkedin.com/in/eduarda-carreiro-pinheiro/"><img src="https://img.shields.io/badge/LINKEDIN-0a1432?style=for-the-badge&logo=linkedin&logoColor=7fa6ff" alt="LinkedIn" /></a>
+<a href="https://doi.org/10.5281/zenodo.24724537"><img src="https://img.shields.io/badge/GRAPHRAG%20PAPER-0a1432?style=for-the-badge&logo=zenodo&logoColor=22d3ee" alt="GraphRAG paper on Zenodo" /></a>
+<a href="https://www.zonteksolutions.com.br"><img src="https://img.shields.io/badge/ZONTEK%20SOLUTIONS-0a1432?style=for-the-badge&logo=rocket&logoColor=ff4fa3" alt="Zontek Solutions" /></a>
 
-## Technologies I use at work
+</div>
 
-<div style="display: inline_block"><br/> 
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" /> 
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/HTML-239120?style=for-the-badge&logo=html5&logoColor=white" /> 
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white" /> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" /> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E" /> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
-<img aling="center" alt="html5" src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />  
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" />
-<img aling="center" alt="html5" src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" /> 
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/angular-%23DD0031.svg?style=for-the-badge&logo=angular&logoColor=white" /> 
-  <img aling="center" alt=html5" src="https://img.shields.io/badge/Anaconda-%2344A833.svg?style=for-the-badge&logo=anaconda&logoColor=white" />
-</div></br>
+## <img src="profile/title-about.svg" width="100%" alt="01 · About" />
 
+<p align="center">
+  <img src="profile/about.svg" width="100%" alt="Data Scientist at SENAI CIMATEC building RAG and NLP systems; fine-tunes and evaluates LLMs and ships AI agents and web products with Zontek Solutions. 3+ years in applied AI, 6 products in production, 2 published papers, 5 AWS credentials." />
+</p>
 
-## Workstation Tools 
-<div style="display: inline_block"><br/> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white" />
-<img aling="center" alt="html5" src="https://img.shields.io/badge/Colab-F9AB00?style=for-the-badge&logo=googlecolab&color=525252" /> 
-<img aling="center" alt="html5"  src="https://img.shields.io/badge/Eclipse-2C2255?style=for-the-badge&logo=eclipse&logoColor=white" /> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white" /> 
-<img aling="center" alt="html5" src="https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white" />
-<img aling="center" alt="html5" src="https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white" /> 
+## <img src="profile/title-experience.svg" width="100%" alt="02 · Experience" />
 
-  ## Operating System 
+<p align="center">
+  <img src="profile/experience.svg" width="100%" alt="Data Scientist at SENAI CIMATEC (Jul 2024 to present); AI & Front-end Developer at Zontek Solutions; Research Fellow at SENAI CIMATEC (Jun 2023 to Apr 2024)." />
+</p>
 
-<div style="display: inline_block"><br/> 
-  <img aling="center" alt="html5" src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" />
-<img aling="center" alt="html5" src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" /> 
-<img aling="center" alt=html5" src="https://img.shields.io/badge/iOS-000000?style=for-the-badge&logo=ios&logoColor=white" />
+## <img src="profile/title-recognition.svg" width="100%" alt="03 · Awards & credentials" />
 
-  
-He who has a why to live for can bear almost any how ! 
+<p align="center">
+  <a href="https://www.linkedin.com/posts/eduarda-carreiro-pinheiro_ia-tecnologia-inovacao-activity-7538967319046152192-b5Iq"><img src="profile/recognition.svg" width="100%" alt="1st place at Prêmio Por TI Bahia 2026 (ASSESPRO-BA); honorable mention at III CITE 2026; AWS Certified Machine Learning – Specialty." /></a>
+</p>
 
+## <img src="profile/title-work.svg" width="100%" alt="04 · Selected work" />
+
+<p align="center">
+  <a href="https://www.linkedin.com/posts/eduarda-carreiro-pinheiro_ia-tecnologia-inovacao-activity-7538967319046152192-b5Iq"><img src="profile/project-chatpge.svg" width="49%" alt="Chat PGE: LLaMA 13B fine-tuned for the Bahia State Attorney General's Office" /></a>
+  <a href="https://autur.com.br"><img src="profile/project-autur.svg" width="49%" alt="Autur: WhatsApp AI agent for travel agencies" /></a>
+  <a href="https://www.soccermind.com.br"><img src="profile/project-soccermind.svg" width="49%" alt="Soccer Mind: AI for football scouting and performance" /></a>
+  <a href="https://www.ssakimonos.com.br"><img src="profile/project-ssakimonos.svg" width="49%" alt="SSA Kimonos: e-commerce, back office and WhatsApp AI sales agent" /></a>
+</p>
+
+<p align="center"><sub>Client work lives in private repositories. More projects at <a href="https://www.eduardacdev.cloud/">eduardacdev.cloud</a>.</sub></p>
+
+## <img src="profile/title-research.svg" width="100%" alt="05 · Research" />
+
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.24724537"><img src="profile/publications.svg" width="100%" alt="Publications: “Quando o GraphRAG ajuda?” (CITE 2026, honorable mention) and “Modelo de linguagem para geração automática de minutas” (SAPCT 2024)." /></a>
+</p>
+
+<p align="center">
+  <a href="https://zenodo.org/records/24724537">Quando o GraphRAG ajuda? (Zenodo)</a> ·
+  <a href="https://doity.com.br/anais/sapct2024/trabalho/353336">Modelo de linguagem para geração automática de minutas (SAPCT 2024)</a>
+</p>
+
+## <img src="profile/title-stack.svg" width="100%" alt="06 · Tech stack" />
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=py,sklearn,aws,docker,postgres,linux,ts,js,react,nextjs,nodejs,nestjs,angular,tailwind,git,github,gitlab,vscode,figma,vercel&theme=dark&perline=10" alt="Python, scikit-learn, AWS, Docker, PostgreSQL, Linux, TypeScript, JavaScript, React, Next.js, Node.js, NestJS, Angular, Tailwind, Git, GitHub, GitLab, VS Code, Figma, Vercel" />
+</p>
+
+<p align="center">
+  <img src="profile/stack.svg" width="100%" alt="AI & LLMs: fine-tuning, LLaMA, RAG, GraphRAG, embeddings, rerankers, BM25, AI agents, prompt engineering, Amazon Bedrock. NLP & ML: Python, scikit-learn, Keras, Pandas, Jupyter, BERT, GPT-2. Data & cloud: AWS, data pipelines, PostgreSQL, Docker, Linux. Product & web: TypeScript, React, Next.js, Node.js, Angular, Tailwind." />
+</p>
+
+## <img src="profile/title-activity.svg" width="100%" alt="07 · GitHub activity" />
+
+<p align="center">
+  <img src="profile/activity-stats.svg" width="100%" alt="GitHub contributions in the last year" />
+</p>
+<p align="center">
+  <img src="profile/heatmap.svg" width="100%" alt="Contribution calendar for the last 12 months" />
+</p>
+<p align="center">
+  <img src="profile/heatmap-3d.svg" width="100%" alt="Contributions in 3D: each bar is one day and its height is the number of contributions" />
+</p>
+
+## <img src="profile/title-contact.svg" width="100%" alt="08 · Contact" />
+
+<div align="center">
+
+<p><em>Open to conversations about RAG, applied NLP and AI products that need to get it right.</em></p>
+
+<a href="https://www.eduardacdev.cloud/">Portfolio</a> ·
+<a href="https://www.linkedin.com/in/eduarda-carreiro-pinheiro/">LinkedIn</a> ·
+<a href="https://zenodo.org/records/24724537">Research</a> ·
+<a href="https://www.zonteksolutions.com.br">Zontek Solutions</a>
+
+<br/><br/>
+
+<img src="profile/footer.svg" width="100%" alt="Thanks for stopping by" />
+
+</div>
