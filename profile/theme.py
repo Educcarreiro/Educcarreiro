@@ -30,8 +30,6 @@ SILVER = "#d4dcf5"
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Inter,Roboto,'Helvetica Neue',Arial,sans-serif"
 MONO = "'Cascadia Code','JetBrains Mono',Consolas,'SF Mono',Menlo,monospace"
 
-# Escala do mapa de contribuições (0 = sem contribuição).
-HEAT = ["#0e1a40", "#2a1f7a", "#5b2bc0", "#b14dff", "#ff4fa3"]
 
 
 def esc(s) -> str:

@@ -95,7 +95,6 @@ LANGS = {
             ("experience", "experience", "EXPERIENCE"),
             ("recognition", "recognition", "AWARDS & CREDENTIALS"),
             ("stack", "stack", "TECH STACK"),
-            ("activity", "activity", "GITHUB ACTIVITY"),
             ("contact", "contact", "CONTACT"),
         ],
         UI=dict(
@@ -189,7 +188,6 @@ LANGS = {
             ("experience", "experiencia", "EXPERIÊNCIA"),
             ("recognition", "reconhecimento", "PRÊMIOS & CERTIFICAÇÕES"),
             ("stack", "stack", "TECNOLOGIAS"),
-            ("activity", "atividade", "ATIVIDADE NO GITHUB"),
             ("contact", "contato", "CONTATO"),
         ],
         UI=dict(

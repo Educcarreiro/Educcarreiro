@@ -44,16 +44,7 @@
   <img src="profile/pt/stack.svg" width="100%" alt="IA & LLMs: fine-tuning, LLaMA, RAG, GraphRAG, embeddings, rerankers, BM25, agentes de IA, engenharia de prompt, Amazon Bedrock. PLN & ML: Python, scikit-learn, Keras, Pandas, Jupyter, BERT, GPT-2. Dados & nuvem: AWS, pipelines de dados, PostgreSQL, Docker, Linux. Produto & web: TypeScript, React, Next.js, Node.js, Angular, Tailwind." />
 </p>
 
-## <img src="profile/pt/title-activity.svg" width="100%" alt="05 · Atividade no GitHub" />
-
-<p align="center">
-  <img src="profile/pt/activity-stats.svg" width="100%" alt="Contribuições no GitHub no último ano" />
-</p>
-<p align="center">
-  <img src="profile/pt/heatmap-3d.svg" width="100%" alt="Contribuições em 3D: cada barra é um dia e a altura é o número de contribuições" />
-</p>
-
-## <img src="profile/pt/title-contact.svg" width="100%" alt="06 · Contato" />
+## <img src="profile/pt/title-contact.svg" width="100%" alt="05 · Contato" />
 
 <div align="center">
 

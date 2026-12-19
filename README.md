@@ -44,16 +44,7 @@
   <img src="profile/stack.svg" width="100%" alt="AI & LLMs: fine-tuning, LLaMA, RAG, GraphRAG, embeddings, rerankers, BM25, AI agents, prompt engineering, Amazon Bedrock. NLP & ML: Python, scikit-learn, Keras, Pandas, Jupyter, BERT, GPT-2. Data & cloud: AWS, data pipelines, PostgreSQL, Docker, Linux. Product & web: TypeScript, React, Next.js, Node.js, Angular, Tailwind." />
 </p>
 
-## <img src="profile/title-activity.svg" width="100%" alt="05 · GitHub activity" />
-
-<p align="center">
-  <img src="profile/activity-stats.svg" width="100%" alt="GitHub contributions in the last year" />
-</p>
-<p align="center">
-  <img src="profile/heatmap-3d.svg" width="100%" alt="Contributions in 3D: each bar is one day and its height is the number of contributions" />
-</p>
-
-## <img src="profile/title-contact.svg" width="100%" alt="06 · Contact" />
+## <img src="profile/title-contact.svg" width="100%" alt="05 · Contact" />
 
 <div align="center">
 
