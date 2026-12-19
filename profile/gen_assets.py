@@ -78,60 +78,6 @@ AWARDS = [
 ALSO = ["AWS Data Engineering", "AWS Cloud Foundations", "AWS Generative AI Foundations",
         "AWS Prompt Engineering", "NLP (Udemy)", "React (Udemy)"]
 
-PROJECTS = [
-    {
-        "file": "project-chatpge", "kicker": "LEGAL AI · PGE-BA", "name": "Chat PGE", "color": GOLD,
-        "desc": "LLaMA 13B fine-tuned on the Bahia State Attorney General's own data to classify "
-                "small-claims cases and draft legal documents in Portuguese.",
-        "tags": ["LLaMA 13B", "Fine-tuning", "NLP", "Legal AI"],
-        "status": ("1ST PLACE · 2026", GOLD), "link": "award post on LinkedIn",
-    },
-    {
-        "file": "project-autur", "kicker": "AI AGENT · TRAVEL", "name": "Autur", "color": PURPLE,
-        "desc": "WhatsApp AI agent that serves customers, quotes and sells trips 24/7 for travel "
-                "agencies, with a multi-tenant back office.",
-        "tags": ["LLM agent", "WhatsApp", "Multi-tenant"],
-        "status": ("IN PRODUCTION", CYAN), "link": "autur.com.br",
-    },
-    {
-        "file": "project-soccermind", "kicker": "AI · SPORTS ANALYTICS", "name": "Soccer Mind", "color": CYAN,
-        "desc": "Artificial intelligence for scouting, performance and risk management in football, "
-                "from data pipelines to computer vision experiments.",
-        "tags": ["Python", "Computer vision", "Analytics"],
-        "status": ("IN PRODUCTION", CYAN), "link": "soccermind.com.br",
-    },
-    {
-        "file": "project-ssakimonos", "kicker": "E-COMMERCE · AI SALES", "name": "SSA Kimonos", "color": PINK,
-        "desc": "Online store, back-office ERP (sales, stock, reports) and a WhatsApp AI sales agent "
-                "for a martial arts brand.",
-        "tags": ["Next.js", "NestJS", "PostgreSQL", "AI agent"],
-        "status": ("IN PRODUCTION", CYAN), "link": "ssakimonos.com.br",
-    },
-]
-
-PUBLICATIONS = [
-    {
-        "year": "2026", "type": "Conference paper",
-        "title": "Quando o GraphRAG ajuda? Avaliação controlada de RAG lexical, vetorial, híbrido e baseado "
-                 "em grafo em bulas de medicamentos brasileiras",
-        "en": "When does GraphRAG help? A controlled evaluation of lexical, vector, hybrid and graph-based RAG",
-        "authors": ["A. C. P. M. Gaudencio", "M. E. P. Carreiro", "L. S. Protasio", "L. C. Medeiros", "Q. S. Andrade"],
-        "venue": "III International Congress on Emerging Technologies (CITE) · Nov 2026",
-        "ref": "doi:10.5281/zenodo.24724537", "award": "Honorable mention",
-        "results": [("BM25", 0.531), ("Vector + reranker", 0.533), ("GraphRAG", 0.295)],
-    },
-    {
-        "year": "2024", "type": "Extended abstract",
-        "title": "Modelo de linguagem para geração automática de minutas",
-        "en": "A language model for automatic generation of legal drafts",
-        "authors": ["M. E. P. Carreiro", "R. C. Fonsêca", "A. C. P. Gaudencio", "O. R. Pinheiro"],
-        "venue": "IX SAPCT & VIII ICPAD Workshop · SENAI CIMATEC · Jul 2024",
-        "ref": "doity.com.br/anais/sapct2024", "award": "Basis of the 1st-place Chat PGE",
-        "results": [],
-    },
-]
-ME = "M. E. P. Carreiro"
-
 STACK = [
     ("AI & LLMs", PURPLE, ["LLM fine-tuning", "LLaMA", "RAG", "GraphRAG", "Embeddings", "Rerankers", "BM25",
                         "AI agents", "Prompt engineering", "Amazon Bedrock"]),
@@ -147,8 +93,6 @@ SECTIONS = [
     ("about", "about", "ABOUT"),
     ("experience", "experience", "EXPERIENCE"),
     ("recognition", "recognition", "AWARDS & CREDENTIALS"),
-    ("work", "selected_work", "SELECTED WORK"),
-    ("research", "publications", "RESEARCH"),
     ("stack", "stack", "TECH STACK"),
     ("activity", "activity", "GITHUB ACTIVITY"),
     ("contact", "contact", "CONTACT"),
@@ -421,93 +365,11 @@ def recognition():
                "AWS Certified Machine Learning – Specialty.")
 
 
-# ============================== PROJETOS ==============================
-def project(p):
-    w, h, pad = 470, 262, 26
-    parts = [
-        f'<circle cx="{pad + 4}" cy="{pad + 14}" r="4" fill="{p["color"]}"/>',
-        text(pad + 16, pad + 18, p["kicker"], 11.5, p["color"], MONO, 700, extra='letter-spacing="1.6"'),
-        text(pad, pad + 54, p["name"], 25, TEXT, SANS, 800),
-    ]
-    y = pad + 82
-    for ln in wrap(p["desc"], w - 2 * pad, 14.5)[:3]:
-        parts.append(text(pad, y, ln, 14.5, SOFT, SANS))
-        y += 21
-    c, _ = chips(pad, h - 96, p["tags"], p["color"], 7, 11, w - pad)
-    parts.append(c)
-    parts.append(f'<path d="M0 {h - 48} H{w}" stroke="{BORDER}"/>')
-    parts.append(text(pad, h - 19, "↗ " + p["link"], 12.5, LINK, MONO, 500))
-    st, sc = p["status"]
-    parts.append(text(w - pad, h - 19, "●  " + st, 11, sc, MONO, 700, "end", 'letter-spacing=".6"'))
-    return svg(w, h, card(w, h, 14, p["color"]) + "".join(parts), p["name"], p["desc"])
-
-
-# ============================== PUBLICAÇÕES ==============================
-def publications():
-    pad = 36
-    y = 74
-    parts = [cell_label(pad, 40, 5)]
-    for k, p in enumerate(PUBLICATIONS):
-        has_bars = bool(p["results"])
-        tx = pad + 92
-        text_w = (W - pad - 290 if has_bars else W - pad) - tx
-        top = y
-        parts.append(text(pad, y + 2, p["year"], 22, TEXT, MONO, 700))
-        parts.append(text(tx, y - 18, p["type"].upper(), 11, PURPLE, MONO, 700, extra='letter-spacing="1.5"'))
-        for ln in wrap(p["title"], text_w, 16.5, bold=True):
-            parts.append(text(tx, y + 2, ln, 16.5, TEXT, SANS, 700))
-            y += 23
-        for ln in wrap(p["en"], text_w, 13.5):
-            parts.append(text(tx, y + 1, ln, 13.5, MUTED, SANS, 400, extra='font-style="italic"'))
-            y += 19
-        y += 8
-        auth = []
-        for i, a in enumerate(p["authors"]):
-            auth.append((a, TEXT if a == ME else MUTED))
-            if i < len(p["authors"]) - 1:
-                auth.append((", ", DIM))
-        parts.append(spans(tx, y, auth, 13, SANS, 400))
-        y += 20
-        for ln in wrap(p["venue"], text_w, 13):
-            parts.append(text(tx, y, ln, 13, MUTED, SANS))
-            y += 19
-        y += 6
-        parts.append(text(tx, y + 4, p["ref"], 12.5, LINK, MONO))
-        rw = measure(p["ref"], 12.5, mono=True)
-        b, _ = chip(tx + rw + 14, y - 11, "★ " + p["award"], GOLD, 11, 22)
-        parts.append(b)
-        y += 18
-        if has_bars:
-            bx, bw = W - pad - 250, 250
-            by = top - 18
-            parts.append(f'<rect x="{bx - 16}" y="{by - 6}" width="{bw + 16}" height="140" rx="12" fill="{PANEL2}" stroke="{BORDER}"/>')
-            parts.append(text(bx, by + 18, "TOKEN F1 · 106 QUESTIONS", 10.5, MUTED, MONO, 700, extra='letter-spacing="1.2"'))
-            for j, (lab, v) in enumerate(p["results"]):
-                yy = by + 44 + j * 34
-                col = PURPLE if lab == "GraphRAG" else CYAN
-                parts.append(text(bx, yy, lab, 12.5, SOFT, SANS))
-                parts.append(text(bx + bw - 16, yy, f"{v:.3f}".lstrip("0"), 12.5, TEXT, MONO, 700, "end"))
-                parts.append(f'<rect x="{bx}" y="{yy + 7}" width="{bw - 16}" height="6" rx="3" fill="{GRID}"/>')
-                parts.append(
-                    f'<rect x="{bx}" y="{yy + 7}" width="0" height="6" rx="3" fill="{col}">'
-                    f'<animate attributeName="width" from="0" to="{(bw - 16) * v / 0.6:.1f}" dur="1s" begin="{0.3 + j * 0.15:.2f}s" fill="freeze"/></rect>'
-                )
-            y = max(y, by + 150)
-        if k < len(PUBLICATIONS) - 1:
-            y += 20
-            parts.append(f'<path d="M{pad} {y} H{W - pad}" stroke="{BORDER}" stroke-dasharray="3 5"/>')
-            y += 50
-    h = y + 26
-    return svg(W, h, card(W, h, 16, CYAN) + "".join(parts), "Publications",
-               "“Quando o GraphRAG ajuda?” (CITE 2026, honorable mention) and "
-               "“Modelo de linguagem para geração automática de minutas” (SAPCT 2024).")
-
-
 # ============================== STACK ==============================
 def stack():
     pad, lx = 36, 210
     y = 66
-    parts = [cell_label(pad, 40, 6)]
+    parts = [cell_label(pad, 40, 4)]
     for label, color, items in STACK:
         parts.append(f'<rect x="{pad}" y="{y + 1}" width="3" height="20" rx="1.5" fill="{color}"/>')
         parts.append(text(pad + 14, y + 16, label.upper(), 12, color, MONO, 700, extra='letter-spacing="1.5"'))
@@ -545,11 +407,9 @@ def footer():
 
 def main():
     files = {"header": header(), "about": about(), "experience": experience(), "recognition": recognition(),
-             "publications": publications(), "stack": stack(), "footer": footer()}
+             "stack": stack(), "footer": footer()}
     for i, (slug, method, label) in enumerate(SECTIONS, 1):
         files[f"title-{slug}"] = section_title(i, method, label)
-    for p in PROJECTS:
-        files[p["file"]] = project(p)
     for name, content in files.items():
         (OUT / f"{name}.svg").write_text(content, encoding="utf-8")
     print(f"{len(files)} SVGs gerados em {OUT}")

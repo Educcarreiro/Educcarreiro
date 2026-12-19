@@ -1,4 +1,4 @@
-"""Gera os cartões de atividade (estatísticas, mapa de contribuições 2D e 3D).
+"""Gera os cartões de atividade (estatísticas e mapa de contribuições 3D).
 
 Roda todo dia pela GitHub Action (.github/workflows/activity.yml) e também à mão:
     python profile/gen_activity.py
@@ -125,7 +125,7 @@ def stats_card(s):
         (f"{s['streak']} {'day' if s['streak'] == 1 else 'days'}", "longest streak", CYAN),
         (str(s["best"][1]), f"busiest day · {fmt_day(s['best'][0])}" if s["best"][0] else "busiest day", LINK),
     ]
-    parts = [cell_label(pad, 40, 7)]
+    parts = [cell_label(pad, 40, 5)]
     tw = (W - 2 * pad) / len(tiles)
     for i, (num, label, color) in enumerate(tiles):
         x = pad + i * tw
@@ -134,45 +134,6 @@ def stats_card(s):
         parts.append(text(x, 117, label, 13, MUTED, SANS))
     return svg(W, h, card(W, h, 16, PURPLE) + "".join(parts), "GitHub activity in the last year",
                f"{s['total']} contributions, {s['active']} active days, longest streak {s['streak']} days.")
-
-
-def heatmap(days, weeks, lv, s):
-    pad, cell, gap = 36, 13, 3
-    gx, gy = pad + 44, 92
-    n = len(weeks)
-    cell = min(cell, int((W - gx - pad) / n) - gap)
-    step = cell + gap
-    parts = [
-        text(pad, 44, "CONTRIBUTIONS · LAST 12 MONTHS", 12.5, PURPLE, MONO, 700, extra='letter-spacing="2"'),
-        spans(W - pad, 44, [(f"{s['total']:,}", TEXT), (" contributions", MUTED)], 14, MONO, 600, 'text-anchor="end"'),
-    ]
-    seen = None
-    for wi, wk in enumerate(weeks):
-        first = next((c for c in wk if c), None)
-        if first and first[0].month != seen and first[0].day <= 7:
-            seen = first[0].month
-            if wi < n - 2:
-                parts.append(text(gx + wi * step, gy - 12, MONTHS[seen - 1], 12, MUTED, MONO))
-        for di, c in enumerate(wk):
-            if c is None:
-                continue
-            d, cnt = c
-            col = HEAT[lv(cnt)]
-            parts.append(
-                f'<rect x="{gx + wi * step}" y="{gy + di * step}" width="{cell}" height="{cell}" rx="3" fill="{col}">'
-                f"<title>{cnt} on {d.isoformat()}</title></rect>"
-            )
-    for di, lab in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        parts.append(text(pad, gy + di * step + cell - 2, lab, 11.5, MUTED, MONO))
-    ly = gy + 7 * step + 22
-    lx = W - pad - 5 * (cell + 4) - 40
-    parts.append(text(lx - 10, ly + cell - 2, "less", 11.5, MUTED, MONO, 400, "end"))
-    for i, col in enumerate(HEAT):
-        parts.append(f'<rect x="{lx + i * (cell + 4)}" y="{ly}" width="{cell}" height="{cell}" rx="3" fill="{col}"/>')
-    parts.append(text(lx + 5 * (cell + 4) + 6, ly + cell - 2, "more", 11.5, MUTED, MONO))
-    h = ly + cell + 26
-    return svg(W, h, card(W, h) + "".join(parts), "Contributions in the last year",
-               f"{s['total']} contributions on {s['active']} days.")
 
 
 def shade(hex_color, f):
@@ -287,7 +248,6 @@ def main():
     weeks = grid(days)
     lv = levels(days)
     (OUT / "activity-stats.svg").write_text(stats_card(s), encoding="utf-8")
-    (OUT / "heatmap.svg").write_text(heatmap(days, weeks, lv, s), encoding="utf-8")
     (OUT / "heatmap-3d.svg").write_text(heatmap_3d(days, weeks, lv, s), encoding="utf-8")
     print(f"{s['total']} contribuições, {s['active']} dias ativos, {len(weeks)} semanas")
 

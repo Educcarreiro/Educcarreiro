@@ -29,29 +29,7 @@
   <a href="https://www.linkedin.com/posts/eduarda-carreiro-pinheiro_ia-tecnologia-inovacao-activity-7538967319046152192-b5Iq"><img src="profile/recognition.svg" width="100%" alt="1st place at Prêmio Por TI Bahia 2026 (ASSESPRO-BA); honorable mention at III CITE 2026; AWS Certified Machine Learning – Specialty." /></a>
 </p>
 
-## <img src="profile/title-work.svg" width="100%" alt="04 · Selected work" />
-
-<p align="center">
-  <a href="https://www.linkedin.com/posts/eduarda-carreiro-pinheiro_ia-tecnologia-inovacao-activity-7538967319046152192-b5Iq"><img src="profile/project-chatpge.svg" width="49%" alt="Chat PGE: LLaMA 13B fine-tuned for the Bahia State Attorney General's Office" /></a>
-  <a href="https://autur.com.br"><img src="profile/project-autur.svg" width="49%" alt="Autur: WhatsApp AI agent for travel agencies" /></a>
-  <a href="https://www.soccermind.com.br"><img src="profile/project-soccermind.svg" width="49%" alt="Soccer Mind: AI for football scouting and performance" /></a>
-  <a href="https://www.ssakimonos.com.br"><img src="profile/project-ssakimonos.svg" width="49%" alt="SSA Kimonos: e-commerce, back office and WhatsApp AI sales agent" /></a>
-</p>
-
-<p align="center"><sub>Client work lives in private repositories. More projects at <a href="https://www.eduardacdev.cloud/">eduardacdev.cloud</a>.</sub></p>
-
-## <img src="profile/title-research.svg" width="100%" alt="05 · Research" />
-
-<p align="center">
-  <a href="https://doi.org/10.5281/zenodo.24724537"><img src="profile/publications.svg" width="100%" alt="Publications: “Quando o GraphRAG ajuda?” (CITE 2026, honorable mention) and “Modelo de linguagem para geração automática de minutas” (SAPCT 2024)." /></a>
-</p>
-
-<p align="center">
-  <a href="https://zenodo.org/records/24724537">Quando o GraphRAG ajuda? (Zenodo)</a> ·
-  <a href="https://doity.com.br/anais/sapct2024/trabalho/353336">Modelo de linguagem para geração automática de minutas (SAPCT 2024)</a>
-</p>
-
-## <img src="profile/title-stack.svg" width="100%" alt="06 · Tech stack" />
+## <img src="profile/title-stack.svg" width="100%" alt="04 · Tech stack" />
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=py,sklearn,aws,docker,postgres,linux,ts,js,react,nextjs,nodejs,nestjs,angular,tailwind,git,github,gitlab,vscode,figma,vercel&theme=dark&perline=10" alt="Python, scikit-learn, AWS, Docker, PostgreSQL, Linux, TypeScript, JavaScript, React, Next.js, Node.js, NestJS, Angular, Tailwind, Git, GitHub, GitLab, VS Code, Figma, Vercel" />
@@ -61,19 +39,16 @@
   <img src="profile/stack.svg" width="100%" alt="AI & LLMs: fine-tuning, LLaMA, RAG, GraphRAG, embeddings, rerankers, BM25, AI agents, prompt engineering, Amazon Bedrock. NLP & ML: Python, scikit-learn, Keras, Pandas, Jupyter, BERT, GPT-2. Data & cloud: AWS, data pipelines, PostgreSQL, Docker, Linux. Product & web: TypeScript, React, Next.js, Node.js, Angular, Tailwind." />
 </p>
 
-## <img src="profile/title-activity.svg" width="100%" alt="07 · GitHub activity" />
+## <img src="profile/title-activity.svg" width="100%" alt="05 · GitHub activity" />
 
 <p align="center">
   <img src="profile/activity-stats.svg" width="100%" alt="GitHub contributions in the last year" />
 </p>
 <p align="center">
-  <img src="profile/heatmap.svg" width="100%" alt="Contribution calendar for the last 12 months" />
-</p>
-<p align="center">
   <img src="profile/heatmap-3d.svg" width="100%" alt="Contributions in 3D: each bar is one day and its height is the number of contributions" />
 </p>
 
-## <img src="profile/title-contact.svg" width="100%" alt="08 · Contact" />
+## <img src="profile/title-contact.svg" width="100%" alt="06 · Contact" />
 
 <div align="center">
 
